@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and permissions",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Streaming channel configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string", "description": "HLS .m3u8 URL" },
+        "isLive": { "type": "boolean" },
+        "description": { "type": "string" },
+        "thumbnail": { "type": "string" }
+      },
+      "required": ["name", "url"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "channelId": { "type": "string" }
+      },
+      "required": ["userId", "message", "timestamp", "channelId"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Donation record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amount", "currency", "status", "timestamp"]
+    },
+    "GridItem": {
+      "title": "GridItem",
+      "description": "Programming grid item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" },
+        "channelId": { "type": "string" }
+      },
+      "required": ["title", "startTime", "endTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Channel list"
+    },
+    "/channels/{channelId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Chat messages for a channel"
+    },
+    "/donations/{donationId}": {
+      "schema": "Donation",
+      "description": "Donation records"
+    },
+    "/grid/{gridId}": {
+      "schema": "GridItem",
+      "description": "Programming grid"
+    }
+  }
+}
